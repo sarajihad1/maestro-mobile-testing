@@ -3,7 +3,3 @@ flows:
 
 
 
-notifications:
-  email:
-    enabled: true
-    recipients: ["leen@gmail","sara.jehad22@gmail.com"]
