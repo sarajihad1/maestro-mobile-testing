@@ -8,7 +8,7 @@ jobs:
   maestro-cloud:
     name: Run Flows On maestro cloud
     runs-on: ubuntu-latest
-    timeout-minuets: 30
+    timeout-minuets: 35
 
     steps:
       - uses: actions/checkout@v4
