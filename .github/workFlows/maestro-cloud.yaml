@@ -13,9 +13,8 @@ jobs:
      - uses: actions/checkout@v4 
      - name: Fetch the app under test 
        env:
-          APP_APK_URL: https://github.com/MohammadYahyaJo/Maestro-testing-project/releases/download/Production/QAcart-Todo.apk
+          APP_APK_URL: https://github.com/sarajihad1/maestro-mobile-testing/releases/download/Prod/QAcart-Todo.apk
        run: |
         curl -sSL --fail "$APP_APK_URL" -o app-releases.apk
         ls -lh app-releases.apk
- 
           
