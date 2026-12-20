@@ -1,0 +1,20 @@
+appId: com.qacart.todo_app
+---
+- launchApp:
+    clearState: true
+- runFlow: 
+    label: "Login Flow"
+    file: "../../flows/auth/login-flow.yaml"
+    env:
+        EMAIL: "user@qacart.com"
+        PASSWORD: "Test@1234"
+- runFlow: 
+    label: "Plans Flow"
+    file: "../../flows/plans/plansFlow.yaml"
+    env: 
+        PLANID: 10
+- assertVisible:
+    id: "plan_usage"
+    text: "0 / 10"
+
+

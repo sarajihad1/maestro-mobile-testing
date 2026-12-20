@@ -1,0 +1,29 @@
+appId: com.qacart.todo_app
+tags:
+- smoke
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Welcome back"
+- assertVisible: "QA\nQAcart\nTodo"
+- assertVisible: "Email\nEmail"
+- assertVisible:
+    id: "auth_email_field"
+    text: "Email\nEmail"
+#- inputText: "${output.email}"
+- assertVisible:
+    id: "auth_email_field"
+    index: 0
+- runFlow: 
+    label: "Register Flow"
+    file: "../../Flows/auth/register-flow.yaml"
+    env: 
+        #EMAIL : "Test@gmail.com"
+        EMAIL : "${output.email}"
+        PASSWORD: "Test123"
+- assertVisible:
+    id: "Plan_name"
+    text: "Free plan"
+
+
+

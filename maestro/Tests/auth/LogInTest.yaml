@@ -1,0 +1,21 @@
+appId: com.qacart.todo_app
+tags:
+- smoke
+---
+- launchApp:
+    clearState: true
+- runFlow: 
+    label: "Login Flow"
+    file: "../../flows/auth/login-flow.yaml"
+    env: 
+        EMAIL: "user@qacart.com"
+        PASSWORD: "Test@1234"
+
+- assertVisible:
+    id: "plan_name"
+    text: "Free plan"
+- assertVisible:
+    id: "plan_usage"
+    text: "0 / 3"
+
+

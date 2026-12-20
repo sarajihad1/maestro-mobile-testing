@@ -1,0 +1,21 @@
+name: Run Maestro Test
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  maestro-cloud:
+    name: Run Flows On maestro cloud
+    runs-on: ubuntu-latest
+    timeout-minuets: 30
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: fitch the app under Test
+        env:
+          APP_APK_URL: https://github.com/sarajihad1/maestro-mobile-testing/releases/download/TestEnv/QAcart-Todo.apk
+        run:
+          curl -sSL --fail "$APP_APK_URL" -o app-releases.apk 
+          ls -lh app-releases.apk
+          

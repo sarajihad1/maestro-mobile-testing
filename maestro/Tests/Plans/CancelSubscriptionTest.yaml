@@ -1,0 +1,28 @@
+appId: com.qacart.todo_app
+tags:
+    - smoke
+---
+- launchApp:
+    clearState: true
+- runFlow: 
+    label: "Login Flow"
+    file: "../../flows/auth/login-flow.yaml"
+    env:
+        EMAIL: "user@qacart.com"
+        PASSWORD: "Test@1234"
+- runFlow: 
+    label: "PlansFlow"
+    file: "../../flows/plans/plansFlow.yaml"
+    env: 
+        PLANID: 8
+- tapOn:
+    id: "cancel_subscription_button"
+- assertVisible:
+    id: "cancel_subscription_keep_button"
+- tapOn:
+    id: "cancel_subscription_confirm_button"
+- assertVisible:
+    id: "plan_name"
+    text: "Free plan"
+- tapOn: "Log out"
+

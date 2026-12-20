@@ -1,0 +1,11 @@
+appId: com.qacart.todo_app
+---
+
+- tapOn:
+    id: "new_todo_field"
+- inputText: "${RECORD}"
+- tapOn:
+    id: "add_todo_button"
+#- assertVisible:
+#    id: "todo_title_0"
+#    text: "${RECORD}" // find a solution for this 
