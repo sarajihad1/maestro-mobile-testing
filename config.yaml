@@ -1,0 +1,10 @@
+flows: 
+ - "tests/**"
+
+
+platform:
+  android:
+    disableAnimations: true
+  ios:
+    disableAnimations: true
+
