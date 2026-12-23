@@ -6,5 +6,6 @@ platform:
   android:
     disableAnimations: true
   ios:
-    disableAnimations: true
+    disableAnimations: false
+    
 
