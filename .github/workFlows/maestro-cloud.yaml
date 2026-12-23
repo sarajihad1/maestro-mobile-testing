@@ -1,20 +1,32 @@
 name: E2E cloud
-
+ 
 on:
-  push: 
+  push:
     branches: [main]
-
-jobs:  
-  maestro-cloud: 
-    name: Run flows on Maestro cloud  
-    runs-on: ubuntu-latest 
-    timeout-minutes: 45
-    steps: 
-     - uses: actions/checkout@v4 
-     - name: Fetch the app under test 
-       env:
+ 
+  workflow_dispatch:
+ 
+jobs:
+  maestro-cloud:
+    name: Run flows on Maestro Cloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+ 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+ 
+      - name: Fetch the app under test
+        env:
           APP_APK_URL: https://github.com/sarajihad1/maestro-mobile-testing/releases/download/Prod/QAcart-Todo.apk
-       run: |
-        curl -sSL --fail "$APP_APK_URL" -o app-releases.apk
-        ls -lh app-releases.apk
-          
+        run: |
+          curl -sSL --fail "$APP_APK_URL" -o app-releases.apk
+          ls -lh app-releases.apk
+ 
+      - name: Run Maestro TCs
+        uses: mobile-dev-inc/action-maestro-cloud@v4
+        with:
+          api-key: ${{ secrets.MAESTRO_API_KEY }}
+          project-id: ${{ secrets.MAESTRO_PROJECT_ID }}
+          app-file: app-releases.apk
+          workspace: maestro
